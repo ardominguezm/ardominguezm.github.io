@@ -4,8 +4,8 @@
 
 ## Actualizar el contenido sin programar
 
-1. Abre el **editor** en una pestaña nueva para trabajar sobre la versión publicada. Elige Perfil, Noticias, Publicaciones, Trabajos destacados, Investigación, Docencia o Charlas.
-2. Edita el texto en inglés. Para una noticia nueva, pulsa **Añadir al inicio**, escribe la fecha visible (por ejemplo, Dec 2026), el texto y, si procede, el enlace completo. Usa Subir o Bajar para definir el orden. Guarda la entrada más reciente arriba.
+1. Pulsa **+ News**, **+ Paper**, **+ Project**, **+ Talk**, **+ Course** o **+ Work** junto al título en la web. Se abre un borrador con una entrada nueva. Para crear otra página en el menú, usa **+ Section** al pie de la web o **+ Nueva sección** en el editor. Para editar entradas existentes abre el **editor** sin pulsar +. Trabaja en una sola pestaña por actualización para no sobrescribir un borrador con otro. Elige Perfil, Noticias, Publicaciones, Trabajos destacados, Investigación, Docencia o Charlas.
+2. Edita el texto en inglés. Para una noticia nueva, pulsa **+ Noticia**, escribe la fecha visible (por ejemplo, Dec 2026), el texto y, si procede, el enlace completo. Usa Subir o Bajar para definir el orden. Guarda la entrada más reciente arriba.
 3. En Publicaciones introduce el DOI sin el prefijo de URL. Si quieres que un artículo aparezca también en portada, crea una entrada en Trabajos destacados con su enlace completo de DOI.
 4. Pulsa **Descargar contenido.json**. Si el navegador agregó un número, renombra el archivo a **contenido.json**. Los cambios se mantienen solo en la pestaña hasta la descarga.
 5. [Sube contenido.json a la carpeta correcta](https://github.com/ardominguezm/ardominguezm.github.io/upload/main/static/academia). Arrastra solo ese archivo, revisa los cambios, escribe un resumen y elige **Commit changes** en main. El editor es público y no solicita credenciales. Solo GitHub autoriza la publicación. No subas información privada.

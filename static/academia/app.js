@@ -8,19 +8,29 @@ email.href='mailto:'+raw.profile.email
 const url=l=>/^(https:\/\/|mailto:|#)/.test(l)?l:''
 const entries=arr=>arr.map(x=>[x.label,x.title,x.description,url(x.link)])
 const groups={research:entries(data.research),teaching:entries(data.teaching),talks:entries(data.talks)}
+const titles={research:'Research',teaching:'Teaching & supervision',talks:'Selected talks'}
+for(const key of Object.keys(raw).filter(k=>k.startsWith('section:'))){
+ const slug=encodeURIComponent(key)
+ titles[slug]=escape(key.slice(8))
+ groups[slug]=entries(data[key])
+ const link=document.createElement('a')
+ link.textContent=key.slice(8);link.href='#'+slug
+ document.querySelector('nav .cv').before(link)
+}
+const add=(k,label)=>'<a class="addEntry" href="/academia/editor.html?add='+encodeURIComponent(decodeURIComponent(k))+'" title="Open editor" aria-label="Add '+label+'">+ '+label+'</a>'
 const papers=data.publications.map(x=>[x.authors,x.title,x.venue,x.doi,['Journal','Chapter','Proceedings'].indexOf(x.type)])
-const news='<section id="news" aria-labelledby="news-title"><h2 id="news-title">News</h2><ul>'+data.news.map(n=>'<li><time>'+n.date+'</time><span>'+(url(n.link)?'<a href="'+url(n.link)+'">'+n.text+'</a>':n.text)+'</span></li>').join('')+'</ul></section>'
+const news='<section id="news" aria-labelledby="news-title"><h2 id="news-title">News '+add('news','News')+'</h2><ul>'+data.news.map(n=>'<li><time>'+n.date+'</time><span>'+(url(n.link)?'<a href="'+url(n.link)+'">'+n.text+'</a>':n.text)+'</span></li>').join('')+'</ul></section>'
 const $=s=>document.querySelector(s),view=$('#view'),profile='<div class="row"><a href="mailto:'+p.email+'">Email</a><a href="https://orcid.org/0000-0002-5274-7443">ORCID</a><a href="https://github.com/ardominguezm">GitHub</a><a href="https://substack.com/@andydominguezm">Substack</a></div>'
-function rows(data,cls=''){return '<div class="list '+cls+'">'+data.map(([date,title,desc,link])=>'<article><small>'+date+'</small><div><h3>'+title+'</h3><p>'+desc+'</p>'+(link?'<a href="'+link+'">'+(link.startsWith('mailto')?'Email me':link.startsWith('https://doi.org/')?'Read paper':'Project code')+'</a>':'')+'</div></article>').join('')+'</div>'}
+function rows(data,cls=''){return '<div class="list '+cls+'">'+data.map(([date,title,desc,link])=>'<article><small>'+date+'</small><div><h3>'+title+'</h3><p>'+desc+'</p>'+(link?'<a href="'+link+'">'+(link.startsWith('mailto')?'Email me':link.startsWith('https://doi.org/')?'Read paper':link.startsWith('https://github.com/')?'Project code':'Learn more')+'</a>':'')+'</div></article>').join('')+'</div>'}
 function render(){
 let page=location.hash.slice(1)||'home'
 document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('active',a.hash==='#'+page))
-if(Object.hasOwn(groups,page)){view.innerHTML='<h1>'+({research:'Research',teaching:'Teaching & supervision',talks:'Selected talks'})[page]+'</h1>'+rows(groups[page]);return}
+if(Object.hasOwn(groups,page)){view.innerHTML='<h1>'+titles[page]+' '+add(page,({research:'Project',teaching:'Course',talks:'Talk'})[page]||'Entry')+(page==='research'?' '+add('publications','Paper'):'')+'</h1>'+rows(groups[page]);return}
 if(page==='publications'){
-view.innerHTML='<h1>Publications</h1><div class=row><input type=search aria-label="Search publications" placeholder="Search title, author, year…"><select aria-label="Publication type"><option value="">All publications</option><option value=0>Journal articles</option><option value=1>Springer chapters</option><option value=2>Other proceedings</option></select><span aria-live=polite id=count></span></div><div id=results class=list></div>'
+view.innerHTML='<h1>Publications '+add('publications','Paper')+'</h1><div class=row><input type=search aria-label="Search publications" placeholder="Search title, author, year…"><select aria-label="Publication type"><option value="">All publications</option><option value=0>Journal articles</option><option value=1>Springer chapters</option><option value=2>Other proceedings</option></select><span aria-live=polite id=count></span></div><div id=results class=list></div>'
 function filter(){let found=papers.filter(p=>p.join(' ').toLowerCase().includes($('input').value.trim().toLowerCase())&&(!$('select').value||p[4]==$('select').value));$('#count').textContent=found.length+' of '+papers.length;$('#results').innerHTML=found.map(([a,t,v,d,k])=>'<article><small>'+['Journal','Chapter','Proceedings'][k]+'</small><div><h3>'+t+'</h3><p>'+a+'<br><i>'+v+'</i></p>'+(d?'<a href="https://doi.org/'+d+'">'+d+'</a>':'')+'</div></article>').join('')||'No matches. Try another term or select all publications.'}
 $('input').oninput=$('select').onchange=filter;filter();return}
-view.innerHTML='<section class=hero><div><small>Applied mathematics</small><div class=identity><img src="/academia/valencia.png" alt="Andy Domínguez-Monterroza with his Valencia Marathon medal"><h1>Andy<br>Domínguez-<br>Monterroza</h1></div><strong>'+p.role+'</strong><br>'+p.affiliation+'<p>'+p.bio+'</p><p>'+p.personal+'</p>'+profile+'</div><figure><canvas aria-label="Illustrative point cloud sampled from a twisted ring, with edges and triangles at the selected distance"></canvas><figcaption>Vietoris–Rips <input aria-label="Distance threshold" type=range min=2 max=30 value=15><output></output></figcaption></figure></section>'+news+'<div class=head><h2>Selected work</h2><a href="#publications">All publications →</a></div>'+rows(entries(data.selected),'features')
+view.innerHTML='<section class=hero><div><small>Applied mathematics</small><div class=identity><img src="/academia/valencia.png" alt="Andy Domínguez-Monterroza with his Valencia Marathon medal"><h1>Andy<br>Domínguez-<br>Monterroza</h1></div><strong>'+p.role+'</strong><br>'+p.affiliation+'<p>'+p.bio+'</p><p>'+p.personal+'</p>'+profile+'</div><figure><canvas aria-label="Illustrative point cloud sampled from a twisted ring, with edges and triangles at the selected distance"></canvas><figcaption>Vietoris–Rips <input aria-label="Distance threshold" type=range min=2 max=30 value=15><output></output></figcaption></figure></section>'+news+'<div class=head><h2>Selected work '+add('selected','Work')+'</h2><a href="#publications">All publications →</a></div>'+rows(entries(data.selected),'features')
 draw()
 }
 function draw(){

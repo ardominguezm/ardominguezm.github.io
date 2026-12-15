@@ -15,8 +15,11 @@
 #news time{color:var(--a);font:14px/1.9 monospace}
 #news a{color:var(--a);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:640px){#news li{grid-template-columns:1fr;gap:2px}}
+a.addEntry,.head a.addEntry{display:inline-flex;align-items:center;vertical-align:middle;white-space:nowrap;max-width:none;font:500 14px/1.3 Arial,sans-serif;letter-spacing:normal;color:var(--a);padding:7px 11px;border:1px solid #bcc9e3;border-radius:6px}
+.addEntry:hover,.addEntry:focus-visible{background:#edf2ff;text-decoration:none}
+.head{flex-wrap:wrap}
 </style>
 <body class=B>
 <main><header><a href="#home" class=logo><svg viewBox="0 0 40 40" fill="currentColor"><path d="M5 27L16 5 35 16 24 35Z M5 27L35 16 M16 5L24 35" stroke="currentColor" fill="none" stroke-width="1.5"/><circle cx="5" cy="27" r="4"/><circle cx="16" cy="5" r="4"/><circle cx="35" cy="16" r="4"/><circle cx="24" cy="35" r="4"/></svg>Andy Domínguez</a><nav><a href="#news">News</a><a href="#research">Research</a><a href="#publications">Publications</a><a href="#teaching">Teaching</a><a href="#talks">Talks</a><a href="/uploads/resume.pdf" class=cv download>CV ↓</a></nav></header>
-<div id=view>Loading profile…</div><footer><span>© 2026 Andy Domínguez-Monterroza</span><a href="mailto:andy_dominguez01@javeriana.edu.co">andy_dominguez01@javeriana.edu.co</a><a href="#home">Home ↑</a></footer></main>
+<div id=view>Loading profile…</div><footer><span>© 2026 Andy Domínguez-Monterroza</span><a href="mailto:andy_dominguez01@javeriana.edu.co">andy_dominguez01@javeriana.edu.co</a><a href="/academia/editor.html">Editor</a><a class="addEntry" href="/academia/editor.html?new=1">+ Section</a><a href="#home">Home ↑</a></footer></main>
 <script src="/academia/app.js"></script></body></html>
