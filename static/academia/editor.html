@@ -1,0 +1,43 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Editar perfil académico</title>
+<style>
+*{box-sizing:border-box}body{margin:28px auto;width:min(92%,850px);font:16px/1.5 system-ui;color:#151e33}h1{font:38px Georgia;margin:0}a{color:#324c9c}button,select,textarea,input{font:inherit;padding:9px;border:1px solid #b6c0dc;background:white;color:inherit;border-radius:6px}button,select{cursor:pointer}button:hover,button:first-of-type{background:#233b83;color:white}nav,header{display:flex;gap:8px;flex-wrap:wrap;align-items:center}nav{position:sticky;top:0;background:white;padding:14px 0;border-bottom:1px solid #bbb}article{margin:20px 0;border:1px solid #dbe0ee;padding:16px;border-radius:10px}header{justify-content:space-between}textarea,input{display:block;width:100%}label{display:block;margin:14px 0;font-weight:600}label>*{font-weight:400}output{color:#324c9c}button:disabled{opacity:.5}
+</style>
+<h1>Editar la web académica</h1>
+<p>Elige una sección y edita los campos. Los cambios quedan en esta pestaña. Descarga <b>contenido.json</b> y <a target="_blank" rel="noopener" href="https://github.com/ardominguezm/ardominguezm.github.io/upload/main/static/academia">súbelo a GitHub</a> con ese mismo nombre. Revisa los cambios y pulsa <b>Commit changes</b> para publicar. Solo quienes tengan permisos en el repositorio pueden publicar.</p>
+<nav><select aria-label="Sección" id="section"></select><button id="add">Añadir al inicio</button><button id="save">Descargar contenido.json</button></nav>
+<output id="status" aria-live="polite">Cargando…</output><main></main>
+<script>
+const labels={profile:'Perfil',news:'Noticias',publications:'Publicaciones',selected:'Trabajos destacados',research:'Investigación',teaching:'Docencia',talks:'Charlas',role:'Cargo',affiliation:'Universidad y ciudad',bio:'Biografía',personal:'Nota personal',email:'Correo',date:'Fecha visible',text:'Noticia',link:'Enlace opcional (https://, mailto: o #talks)',label:'Fecha, categoría o revista',title:'Título',description:'Descripción',authors:'Autores',venue:'Revista o evento y año',doi:'DOI sin https://doi.org/',type:'Tipo'}
+const $=s=>document.querySelector(s),sel=$('#section'),main=$('main'),statusEl=$('output')
+let data,dirty=false
+function changed(){dirty=true;statusEl.textContent='Cambios locales pendientes de descargar.'}
+function draw(){
+ const k=sel.value,one=k==='profile',list=one?[data.profile]:data[k]
+ $('#add').hidden=one;main.replaceChildren()
+ list.forEach((row,i)=>{
+ const card=document.createElement('article'),head=document.createElement('header')
+ head.textContent=labels[k]+' · '+(i+1);card.append(head)
+ if(!one)for(const [name,d] of [['Subir',-1],['Bajar',1],['Eliminar',0]]){
+ let b=document.createElement('button');b.textContent=name;b.disabled=!list[i+d]
+ b.onclick=()=>{if(d)[list[i],list[i+d]]=[list[i+d],list[i]];else if(confirm('¿Quitar esta entrada del borrador?'))list.splice(i,1);else return;changed();draw()};head.append(b)}
+ for(const key of Object.keys(row)){
+ const label=document.createElement('label');label.textContent=labels[key]
+ const field=document.createElement(key==='type'?'select':'textarea')
+ if(key==='type')for(const type of ['Journal','Chapter','Proceedings'])field.add(new Option(type,type))
+ else field.rows=['description','bio','text'].includes(key)?4:2
+ field.value=row[key];field.oninput=()=>{row[key]=field.value;changed()}
+ label.append(field);card.append(label)}
+ main.append(card)})}
+fetch('contenido.json',{cache:'no-cache'}).then(r=>r.json()).then(o=>{
+ data=o;const templates={}
+ for(const key of Object.keys(o)){sel.add(new Option(labels[key],key));if(key!=='profile')templates[key]=key==='news'?{date:'',text:'',link:''}:key==='publications'?{authors:'',title:'',venue:'',doi:'',type:'Journal'}:{label:'',title:'',description:'',link:''}}
+ sel.onchange=()=>{draw();scrollTo(0,0)}
+ $('#add').onclick=()=>{data[sel.value].unshift({...templates[sel.value]});changed();draw();scrollTo(0,0)}
+ $('#save').onclick=()=>{
+ for(const [k,items] of Object.entries(data))for(const row of [items].flat()){
+ if(Object.entries(row).some(([f,v])=>!['link','doi'].includes(f)&&!v.trim())||(row.link&&!/^(https:\/\/|mailto:|#)/.test(row.link))||(row.doi&&!row.doi.startsWith('10.'))){sel.value=k;draw();statusEl.textContent='Revisa los campos vacíos, enlaces y DOI en '+labels[k];return}}
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download='contenido.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);dirty=false;statusEl.textContent='Ahora sube el archivo a GitHub para publicar.'}
+ statusEl.textContent='Se cargó la versión publicada.';draw()
+}).catch(()=>statusEl.textContent='No se pudo cargar contenido.json.')
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+</script></html>

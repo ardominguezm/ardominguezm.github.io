@@ -1,125 +1,24 @@
-# [The Academic CV That Gets You Hired](https://github.com/HugoBlox/theme-academic-cv)
+# Andy Domínguez-Monterroza · Web académica
 
-[![Screenshot](.github/preview.webp)](https://hugoblox.com/templates/academic-cv/start/?utm_source=github&utm_medium=readme)
+[Ver portada](https://ardominguezm.github.io/) · [Abrir editor](https://ardominguezm.github.io/academia/editor.html) · [Revisar publicación](https://github.com/ardominguezm/ardominguezm.github.io/actions/workflows/deploy.yml)
 
-<h1 align="center">Build an Academic CV and Resumé That Stands Out</h1>
+## Actualizar el contenido sin programar
 
-<p align="center">
-  <strong>Your unfair advantage in academia and tech.</strong><br/>
-  Showcase your work, boost your citations, and land your dream job at places like <strong>Meta, Google, and Stanford</strong>.
-</p>
+1. Abre el **editor** en una pestaña nueva para trabajar sobre la versión publicada. Elige Perfil, Noticias, Publicaciones, Trabajos destacados, Investigación, Docencia o Charlas.
+2. Edita el texto en inglés. Para una noticia nueva, pulsa **Añadir al inicio**, escribe la fecha visible (por ejemplo, Dec 2026), el texto y, si procede, el enlace completo. Usa Subir o Bajar para definir el orden. Guarda la entrada más reciente arriba.
+3. En Publicaciones introduce el DOI sin el prefijo de URL. Si quieres que un artículo aparezca también en portada, crea una entrada en Trabajos destacados con su enlace completo de DOI.
+4. Pulsa **Descargar contenido.json**. Si el navegador agregó un número, renombra el archivo a **contenido.json**. Los cambios se mantienen solo en la pestaña hasta la descarga.
+5. [Sube contenido.json a la carpeta correcta](https://github.com/ardominguezm/ardominguezm.github.io/upload/main/static/academia). Arrastra solo ese archivo, revisa los cambios, escribe un resumen y elige **Commit changes** en main. El editor es público y no solicita credenciales. Solo GitHub autoriza la publicación. No subas información privada.
+6. Espera a que termine [Deploy website to GitHub Pages](https://github.com/ardominguezm/ardominguezm.github.io/actions/workflows/deploy.yml). Abre la web y actualiza con Ctrl+F5. Si hay un error, revisa el paso en rojo y la última versión de contenido.json.
 
-<p align="center">
-  <a href="https://hugoblox.com/templates/academic-cv/start?utm_source=github&utm_medium=readme"><b>🚀 Deploy Your Free CV in 60s</b></a>
-  &nbsp;•&nbsp;
-  <a href="https://hugoblox.com/templates/?open=academic-cv&loading=true&utm_source=github&utm_medium=readme">Live Demo</a>
-  &nbsp;•&nbsp;
-  <a href="https://hugoblox.com/pro?utm_source=github&utm_medium=readme"><b>✨ Upgrade to Pro</b></a>
-</p>
+También puedes [editar el JSON en GitHub](https://github.com/ardominguezm/ardominguezm.github.io/edit/main/static/academia/contenido.json). Mantén las comillas, corchetes y comas. El contenido usa texto plano. Los enlaces admiten https://, mailto: y anclas como #talks.
 
-<p align="center">
-  Trusted by 250,000+ researchers, students, and educators worldwide.
-</p>
+## Foto, CV y diseño
 
-<p align="center">
-  <a href="https://discord.gg/z8wNYzb">
-    <img src="https://img.shields.io/discord/722225264733716590?label=Join%20Discord&style=social" alt="Discord">
-  </a>
-  <a href="https://github.com/HugoBlox/theme-academic-cv">
-    <img src="https://img.shields.io/github/stars/HugoBlox/theme-academic-cv?label=Star%20Academic%20CV&style=social" alt="GitHub Stars">
-  </a>
-</p>
+- **Foto**. [Sube valencia.png](https://github.com/ardominguezm/ardominguezm.github.io/upload/main/static/academia) con el mismo nombre y formato vertical. Si cambia la escena, actualiza también el texto alternativo en static/academia/app.js.
+- **CV**. [Descarga el fuente LaTeX](Andy_CV.tex), edítalo en Overleaf y compila con pdfLaTeX. [Sube el PDF como resume.pdf](https://github.com/ardominguezm/ardominguezm.github.io/upload/main/static/uploads). Actualiza también Andy_CV.tex en la raíz. El PDF y el perfil web se actualizan por separado.
+- **Diseño**. La portada se genera con layouts/home.html. La navegación, los perfiles externos y la figura de Vietoris–Rips están en static/academia/app.js. El contenido anterior de Hugo se conserva para los enlaces antiguos.
 
----
+## Deshacer cambios
 
-## Your Career Starts Here
-
-The Academic CV template is designed for impact. Whether you're an AI researcher, a recent graduate, or a seasoned professor, this is the last resumé you'll ever need.
-
-- **✍️ Showcase Your Expertise:** Easily write content with Markdown, Jupyter, or RStudio. Display your publications, talks, and projects in a stunning, professional layout.
-- **📈 Boost Your Citations:** Automatic BibTeX import and SEO-optimized pages mean your work gets discovered more easily, increasing your research impact.
-- **💼 Land Your Dream Job:** Create a memorable online presence that impresses recruiters from top tech firms and prestigious universities.
-- **🚀 Launch in Minutes:** No coding required. The Hugo Blox Builder lets you customize everything with drag-and-drop sections.
-
-<p align="center">
-  <a href="https://hugoblox.com/templates/academic-cv/start?utm_source=github&utm_medium=readme">
-    <img src="https://img.shields.io/badge/⚡️%20Get%20Your%20CV%20in%2060s-ff4655?style=for-the-badge" alt="Deploy this template" width="400">
-  </a>
-</p>
-
----
-
-## Level Up with Pro Templates
-
-Ready to take your career to the next level? Our Pro templates offer exclusive designs and features to help you stand out even more.
-
-<!-- <p align="center">
-  <img src="" alt="Free vs Pro templates">
-</p>-->
-
-| Feature              | Academic CV (Free)       | Academic CV Pro & Resumé Pro     |
-| -------------------- | ------------------------ | -------------------------------- |
-| **Design**           | Professional & clean     | **Exclusive premium designs**    |
-| **Layouts**          | Standard resumé sections | **Advanced layouts & timelines** |
-| **Call to Action**   | Simple contact link      | **Prominent CTA buttons**        |
-| **First Impression** | Strong                   | **Unforgettable**                |
-
-<br/>
-<p align="center">
-  <a href="https://hugoblox.com/pro?utm_source=github&utm_medium=readme"><b>💎 Get the Pro Pass</b></a> — Includes all Pro templates for a one-time price.<br/>
-  <a href="https://hugoblox.com/templates/academic-cv-pro/start?utm_source=github&utm_medium=readme">✨ Deploy Academic CV Pro</a>
-  &nbsp;•&nbsp;
-  <a href="https://hugoblox.com/templates/resume-pro/start?utm_source=github&utm_medium=readme">📄 Deploy Resumé Pro</a>
-</p>
-
----
-
-## What Researchers Say
-
-> “Hugo Blox saved me 40+ hours on my lab site. BibTeX integration auto-updates publications — **our citations are up 3×**.”
-> — **Dr. Sarah Yang**, AI Researcher
-
----
-
-## Get Started in Minutes
-
-### Recommended (Fastest)
-
-Deploy your site to GitHub Pages in just 60 seconds with our browser-based starter.
-
-👉 <a href="https://hugoblox.com/templates/academic-cv/start?utm_source=github&utm_medium=readme"><b>Start with the Academic CV Template</b></a>
-
-### Prefer the Command Line?
-
-Use the local quickstart:
-
-```bash
-# 1. Install Hugo Extended → https://docs.hugoblox.com/getting-started/install-hugo/
-# 2. Clone this starter
-git clone https://github.com/HugoBlox/theme-academic-cv my-site
-cd my-site
-
-# 3. Run locally
-pnpm install && hugo server
-```
-
-For more guides, visit our documentation at **https://docs.hugoblox.com/**.
-
----
-
-## Join the Community
-
-Join thousands of creators in our vibrant community to ask questions, share your work, and help us improve.
-
-- 💬 <a href="https://discord.gg/z8wNYzb">Discord</a>
-- 📚 <a href="https://docs.hugoblox.com/?utm_source=github&utm_medium=readme">Docs & Guides</a>
-- 🐦 <a href="https://x.com/BuildLore">X / Twitter</a>
-- ⭐ <a href="https://github.com/HugoBlox/hugo-blox-builder">Star on GitHub</a>
-
----
-
-MIT © 2016-Present [George Cushen](https://georgecushen.com)
-
-<!--START_SECTION:news-->
-<!--Updated at 2025-11-16T02:03:48.487Z-->
-<!--END_SECTION:news-->
+Para corregir una edición, busca la última versión correcta en el [historial del contenido](https://github.com/ardominguezm/ardominguezm.github.io/commits/main/static/academia/contenido.json), descarga el archivo de esa versión y vuelve a subirlo a main. Para recuperar el diseño anterior consulta la [rama de respaldo](https://github.com/ardominguezm/ardominguezm.github.io/tree/respaldo-hugo-b4b352a). Puedes revertir el commit del rediseño con git revert desde una copia actualizada de main y publicar con git push. Conserva primero cualquier edición posterior que quieras mantener.
