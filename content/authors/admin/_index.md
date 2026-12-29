@@ -1,6 +1,6 @@
 ---
 # Display name
-title: "Andy Domínguez"
+title: "Andy Domínguez, PhD"
 
 # Name pronunciation (optional)
 name_pronunciation: ""
