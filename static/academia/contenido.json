@@ -2,7 +2,7 @@
   "profile": {
     "role": "Assistant Professor of Mathematics and Data Science",
     "affiliation": "Pontificia Universidad Javeriana, Bogotá, Colombia",
-    "bio": "I use geometry and topology to study complex systems, from the rhythms of the heart to the dynamics of learning in neural networks. My research also spans the arts, computational social science, and human performance. I’ve studied how light varies across Van Gogh’s paintings and how marathon runners’ pace can change abruptly.",
+    "bio": "I use geometry and topology to study complex systems, from the rhythms of the heart to the dynamics of learning in neural networks. My research also spans the arts, computational social science, econophysics and human performance. I’ve studied how light varies across Van Gogh’s paintings and how marathon runners’ pace can change abruptly.",
     "personal": "In my spare time, I train for and run marathons. I’ve been running for 20 years.",
     "email": "andy_dominguez01@javeriana.edu.co"
   },
@@ -22,12 +22,7 @@
       "text": "I presented my work on optimization and memorization in neural networks at Universidad Militar Nueva Granada.",
       "link": "#research"
     },
-    {
-      "date": "Jul 2026",
-      "text": "I joined the Department of Mathematics at Pontificia Universidad Javeriana as an assistant professor.",
-      "link": ""
-    }
-  ],
+   ],
   "research": [
     {
       "label": "01 / Networks",
